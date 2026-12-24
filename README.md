@@ -4,25 +4,27 @@
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
     <img alt="ClearIce00 — building things on GitHub, one commit at a time" src="assets/banner-light.svg" width="920">
   </picture>
-
-  <br><br>
-
-  <a href="https://github.com/ClearIce00">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=21&amp;pause=1500&amp;color=8B74DF&amp;center=true&amp;vCenter=true&amp;width=560&amp;lines=Hi%2C+I%27m+ClearIce00;Building+cool+things+on+GitHub;This+profile+runs+on+pure+SVG+%2B+SMIL" alt="Typing SVG">
-  </a>
-
-  <br>
-
-  <a href="https://github.com/ClearIce00"><img src="https://img.shields.io/badge/GitHub-ClearIce00-59f8d9?style=for-the-badge&amp;logo=github&amp;logoColor=070e20&amp;labelColor=151435" alt="GitHub"></a>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Profile-Neon%20Trace-b693ff?style=for-the-badge&amp;labelColor=151435" alt="Neon Trace">
 </div>
 
-## // whoami
+<h3 align="center">Hi, I'm ClearIce00 👋</h3>
 
-- Building cool things on GitHub — one commit at a time.
-- Python is my current top language on GitHub.
-- This profile is hand-crafted with pure SVG + SMIL — no templates, just code.
+<p align="center">
+  <b>Python Developer · Creative Coder · SVG Crafter</b><br>
+  把想法做成能跑起来的代码，把细节打磨成作品。<br>
+  Building cool things on GitHub — one commit at a time.
+</p>
+
+<p align="center">
+  <a href="https://github.com/ClearIce00"><img src="https://img.shields.io/badge/GITHUB-VISIT-59f8d9?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=151435" alt="GitHub: VISIT"></a>
+  <a href="https://github.com/ClearIce00?tab=repositories"><img src="https://img.shields.io/badge/PROJECTS-EXPLORE-b693ff?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=151435" alt="Projects: EXPLORE"></a>
+  <a href="https://github.com/ClearIce00?tab=repositories&amp;language=python"><img src="https://img.shields.io/badge/PYTHON-TOP%20LANGUAGE-59f8d9?style=for-the-badge&amp;logo=python&amp;logoColor=white&amp;labelColor=151435" alt="Python: TOP LANGUAGE"></a>
+</p>
+
+<p align="center">
+  <a href="#-contribution-snake">Contribution snake</a> ·
+  <a href="https://github.com/ClearIce00?tab=repositories">Repositories</a> ·
+  <a href="https://github.com/ClearIce00">GitHub profile</a>
+</p>
 
 ## // contribution snake
 
