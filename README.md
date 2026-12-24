@@ -21,7 +21,6 @@
 </p>
 
 <p align="center">
-  <a href="#-contribution-snake">Contribution snake</a> ·
   <a href="https://github.com/ClearIce00?tab=repositories">Repositories</a> ·
   <a href="https://github.com/ClearIce00">GitHub profile</a>
 </p>
