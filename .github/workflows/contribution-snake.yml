@@ -24,7 +24,7 @@ jobs:
         run: python3 scripts/contribution-snake.py
       - name: Publish changed images only
         run: |
-          git add assets/neon-trace-dark.svg assets/neon-trace-light.svg
+          git add assets/neon-trace-dark.svg assets/neon-trace-light.svg assets/arcade-dark.svg assets/arcade-light.svg
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'chore(profile): refresh contribution snake'
           git push origin HEAD:main
