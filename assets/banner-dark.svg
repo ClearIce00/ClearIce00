@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="210" viewBox="0 0 920 210" role="img" aria-labelledby="title desc">
+<title id="title">ClearIce00</title>
+<desc id="desc">Neon Trace banner: ClearIce00 - building things on GitHub, one commit at a time.</desc>
+<defs>
+  <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#070e20"/><stop offset="1" stop-color="#151435"/></linearGradient>
+  <linearGradient id="signal" x1="0" x2="1"><stop stop-color="#59f8d9"/><stop offset=".55" stop-color="#b693ff"/><stop offset="1" stop-color="#ed8eff"/></linearGradient>
+  <pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#b693ff" opacity=".29"/></pattern>
+  <radialGradient id="halo"><stop stop-color="#59f8d9" stop-opacity=".22"/><stop offset="1" stop-color="#59f8d9" stop-opacity="0"/></radialGradient>
+  <radialGradient id="halo2"><stop stop-color="#ed8eff" stop-opacity=".15"/><stop offset="1" stop-color="#ed8eff" stop-opacity="0"/></radialGradient>
+  <clipPath id="card"><rect x="1" y="1" width="918" height="208" rx="19"/></clipPath>
+</defs>
+<style>
+  text { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  @media (prefers-reduced-motion: reduce) {.motion{display:none}}
+</style>
+<g clip-path="url(#card)">
+  <rect width="920" height="210" fill="url(#panel)"/>
+  <rect width="920" height="210" fill="url(#mesh)"/>
+  <ellipse cx="130" cy="26" rx="340" ry="130" fill="url(#halo)"/>
+  <ellipse class="motion" cx="130" cy="26" rx="340" ry="130" fill="url(#halo)"><animate attributeName="cx" values="110;220;110" dur="9s" repeatCount="indefinite"/><animate attributeName="cy" values="26;46;26" dur="7s" repeatCount="indefinite"/></ellipse>
+  <ellipse cx="812" cy="196" rx="300" ry="110" fill="url(#halo2)"/>
+  <path d="M48 18H210 M710 194H872" stroke="url(#signal)" stroke-width="2.4"/>
+  <path d="M26 16l4.5 4.5-4.5 4.5-4.5-4.5z M894 184l4.5 4.5-4.5 4.5-4.5-4.5z" fill="url(#signal)"/>
+  <text x="48" y="51" fill="#a0abd2" font-size="11" letter-spacing="1.6">/ HELLO WORLD</text>
+  <text x="46" y="111" fill="url(#signal)" font-weight="800" font-size="62" letter-spacing="2">CLEARICE00</text>
+  <rect x="48" y="125" width="360" height="4" rx="2" fill="#4e4087" opacity=".45"/>
+  <rect class="motion" x="48" y="125" height="4" rx="2" fill="url(#signal)"><animate attributeName="width" from="0" to="360" dur="1.4s" begin="0.2s" fill="freeze"/></rect>
+  <text x="48" y="153" fill="#a0abd2" font-size="12.5" letter-spacing="1.3">BUILDING THINGS ON GITHUB — ONE COMMIT AT A TIME</text>
+  <g font-size="10" font-weight="700" letter-spacing="1.1">
+    <rect x="48" y="168" width="80" height="22" rx="11" fill="none" stroke="#4e4087"/><text x="88" y="183" text-anchor="middle" fill="#a0abd2">PYTHON</text>
+    <rect x="138" y="168" width="58" height="22" rx="11" fill="none" stroke="#4e4087"/><text x="167" y="183" text-anchor="middle" fill="#a0abd2">SVG</text>
+    <rect x="206" y="168" width="64" height="22" rx="11" fill="none" stroke="#4e4087"/><text x="238" y="183" text-anchor="middle" fill="#a0abd2">SMIL</text>
+  </g>
+  <g>
+    <rect x="590" y="34" width="288" height="142" rx="12" fill="#0a1329" stroke="#4e4087"/>
+    <path d="M590 62H878" stroke="#4e4087" opacity=".6"/>
+    <circle cx="606" cy="48" r="4" fill="#ff5d7a"/><circle cx="620" cy="48" r="4" fill="#ffe066"/><circle cx="634" cy="48" r="4" fill="#59f8d9"/>
+    <text x="866" y="52" text-anchor="end" fill="#a0abd2" font-size="9.5" letter-spacing="1">NEON TRACE</text>
+    <g font-size="11.5" letter-spacing=".4">
+      <text x="608" y="84" fill="#a0abd2"><tspan fill="#59f8d9">$</tspan> whoami</text>
+      <text x="608" y="102" fill="#ecf6ff" font-weight="700" font-size="12.5">ClearIce00</text>
+      <text x="608" y="124" fill="#a0abd2"><tspan fill="#59f8d9">$</tspan> cat motto.txt</text>
+      <text x="608" y="142" fill="#ecf6ff">Keep building.</text>
+      <text x="608" y="164" fill="#a0abd2"><tspan fill="#59f8d9">$</tspan></text>
+      <rect class="motion" x="623" y="153" width="7" height="13" rx="1" fill="#59f8d9"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.5;.52;.98;1" dur="1.2s" repeatCount="indefinite"/></rect>
+    </g>
+  </g>
+</g>
+<rect x=".75" y=".75" width="918.5" height="208.5" rx="19" fill="none" stroke="#4e4087" stroke-width="1.5"/>
+</svg>
