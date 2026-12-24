@@ -33,12 +33,14 @@ THEMES = {
                  grid=["#202943", "#27496c", "#386c95", "#8472ed", "#a991ff"],
                  a="#59f8d9", b="#b693ff", c="#ed8eff", eye="#081321",
                  piece=dict(I="#59f8d9", O="#ffe066", T="#b693ff", S="#6ff29a",
-                            Z="#ff6b8b", J="#6ea8ff", L="#ffb05c")),
+                            Z="#ff6b8b", J="#6ea8ff", L="#ffb05c"),
+                 apple="#ff5d7a", leaf="#7ef2a8"),
     "light": dict(bg="#f8faff", end="#ede9ff", border="#b9acef", text="#24224b", dim="#575888",
                   grid=["#dbe2f5", "#a8cfed", "#76aedb", "#8b74df", "#6242bb"],
                   a="#007b78", b="#7145df", c="#b1269d", eye="#ffffff",
                   piece=dict(I="#00897b", O="#b8860b", T="#7145df", S="#1f9d4c",
-                             Z="#d6336c", J="#2f6fd6", L="#c96a00"))
+                             Z="#d6336c", J="#2f6fd6", L="#c96a00"),
+                  apple="#e03358", leaf="#1f9d4c")
 }
 
 
@@ -62,9 +64,9 @@ TETROMINOES = {k: tuple(_normalize(s) for s in v) for k, v in {
 }.items()}
 
 
-def simulate_tetris(cols, left, top, seed=20261224, max_pieces=48, target_cols=12):
-    """Bot plays tetris on the 7-row contribution grid: pieces enter from the left, glide right,
-    drop, and a fully filled column (all 7 cells) clears and shifts the board left."""
+def simulate_tetris(cols, left, top, seed=20261224, max_pieces=26, target_cols=10):
+    """Bot plays tetris on the 7-row contribution grid: pieces enter from the left, glide all the
+    way right, drop, and a fully filled column (all 7 cells) clears and shifts the board right."""
     rows = 7
     half = BLOCK / 2
     rng = random.Random(seed)
@@ -107,7 +109,7 @@ def simulate_tetris(cols, left, top, seed=20261224, max_pieces=48, target_cols=1
                 cleared_set = set(full)
                 kept = [col for col in range(cols) if col not in cleared_set]
                 stacked = [[None] * cols for _ in range(rows)]
-                for nc, oc in enumerate(kept):
+                for nc, oc in enumerate(kept, start=cols - len(kept)):
                     for row in range(rows):
                         stacked[row][nc] = temp[row][oc]
                 holes, placed_heights = 0, []
@@ -122,7 +124,7 @@ def simulate_tetris(cols, left, top, seed=20261224, max_pieces=48, target_cols=1
                             holes += 1
                 agg = sum(placed_heights)
                 bump = sum(abs(placed_heights[i] - placed_heights[i + 1]) for i in range(cols - 1))
-                value = 14.0 * len(full) - 0.55 * agg - 4.0 * holes - 0.35 * bump - 0.001 * c
+                value = 14.0 * len(full) - 0.55 * agg - 4.0 * holes - 0.35 * bump + 0.01 * c
                 if best is None or value > best[0]:
                     best = (value, r, c, y)
         if best is None:
@@ -153,7 +155,7 @@ def simulate_tetris(cols, left, top, seed=20261224, max_pieces=48, target_cols=1
         cx = 0
         while cx != target_c:
             cx += 1
-            cur += 0.055
+            cur += 0.018
             place(states_r, cx, slide_row, cur)
         cy = slide_row
         while cy < land:
@@ -179,7 +181,7 @@ def simulate_tetris(cols, left, top, seed=20261224, max_pieces=48, target_cols=1
             for col in range(cols):
                 if col in cleared_set:
                     continue
-                nc = col - sum(1 for f in full if f < col)
+                nc = col + sum(1 for f in full if f > col)
                 if nc != col:
                     for row in range(rows):
                         rec = board[row][col]
@@ -312,15 +314,23 @@ def render(days, theme, arcade=False):
     left = (width - (cols - 1) * pitch) / 2
     xy = lambda cell: (left + pitch * cell[0], top + pitch * cell[1])
     route = [(x, y) for y in range(7) for x in (range(cols) if y % 2 == 0 else range(cols - 1, -1, -1))]
-    occupied = [(day - sunday).days // 7 for day, level in days.items() if level]
-    start = max(0, min(occupied) - 2) if occupied else 0
-    stop = min(cols - 1, max(occupied) + 2) if occupied else cols - 1
-    if start == stop: start, stop = 0, cols - 1
-    track = [point for point in route if start <= point[0] <= stop]
+    track = route
     order = {p: i for i, p in enumerate(track)}
     path = "M" + " L".join(f"{x:g},{y:g}" for x, y in map(xy, track))
     duration = GAME_DURATION
     active = sum(level > 0 for level in days.values())
+
+    n_track = len(track)
+    rng = random.Random(last.toordinal() * 7919 + 17)
+    lo, hi = max(1, int(n_track * 0.14)), max(2, min(n_track - 2, int(n_track * 0.86)))
+    apple_idx = []
+    for i in range(min(5, max(1, (hi - lo + 1) // 4))):
+        a = lo + (i * (hi - lo + 1)) // 5
+        b = lo + ((i + 1) * (hi - lo + 1)) // 5 - 1
+        k = rng.randint(a, max(a, b))
+        if not apple_idx or k > apple_idx[-1]:
+            apple_idx.append(k)
+    apple_times = [k / (n_track - 1) for k in apple_idx]
 
     snake = []
     grid_plain = []
@@ -346,17 +356,28 @@ def render(days, theme, arcade=False):
         snake.append(box + "/>")
     snake.append(f'<rect x="28" y="194" width="864" height="3" rx="1.5" fill="{t["grid"][0]}"/><rect class="motion" x="28" y="194" height="3" rx="1.5" fill="url(#signal)"><animate attributeName="width" from="0" to="864" dur="{duration}s" repeatCount="indefinite"/></rect>')
     snake.append(f'<text x="28" y="213" fill="{t["dim"]}" font-size="10" letter-spacing="1.2">GITHUB CONTRIBUTION GRID</text><text x="892" y="213" text-anchor="end" fill="{t["dim"]}" font-size="10" letter-spacing="1.1">{active:03d} ACTIVE DAYS</text>')
+    for k, eaten in zip(apple_idx, apple_times):
+        px, py = xy(track[k])
+        snake.append(f'<g class="motion" transform="translate({px:g},{py:g})"><animate attributeName="opacity" dur="{duration}s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;{_kt(eaten)};1" values="1;0;0"/><circle r="7.4" fill="{t["apple"]}" opacity=".22"/><path d="M0-1.8C-1.5-4.1-5.2-3.6-5.2 0-5.2 2.9-2.7 5.2 0 5.2 2.7 5.2 5.2 2.9 5.2 0 5.2-3.6 1.5-4.1 0-1.8Z" fill="{t["apple"]}"/><path d="M.6-2.2C1.1-4.6 3.2-5.5 4.7-5.1 4.6-2.8 2.7-1.4.6-2.2Z" fill="{t["leaf"]}"/><path d="M0-1.9C0-3 .3-3.8.9-4.5" fill="none" stroke="{t["leaf"]}" stroke-width="1.1" stroke-linecap="round"/><circle cx="-1.8" cy="-.2" r="1" fill="#fff" opacity=".55"/></g>')
     # Layers render tail first and the directional head last. Delay puts each
-    # segment behind the head; visibility hides the idle tail at startup.
-    for idx in range(10, -1, -1):
-        delay = idx * .073
+    # segment behind the head; visibility hides the idle tail at startup, while
+    # extra tail segments unlock each time the head eats an apple.
+    base_len, grow = 11, 2
+    max_len = base_len + grow * len(apple_times)
+    for idx in range(max_len - 1, -1, -1):
+        delay = idx * .040
         color = t["a"] if idx < 3 else t["b"] if idx < 7 else t["c"]
-        snake.append(f'<g class="motion" visibility="hidden"><set attributeName="visibility" to="visible" begin="{delay:.3f}s"/><animateMotion dur="{duration}s" begin="{delay:.3f}s" repeatCount="indefinite" rotate="auto" calcMode="paced"><mpath xlink:href="#snake-track"/></animateMotion>')
+        if idx < base_len:
+            snake.append(f'<g class="motion" visibility="hidden"><set attributeName="visibility" to="visible" begin="{delay:.3f}s"/><animateMotion dur="{duration}s" begin="{delay:.3f}s" repeatCount="indefinite" rotate="auto" calcMode="paced"><mpath xlink:href="#snake-track"/></animateMotion>')
+            side, opac = 11 - idx * .47, 1 - idx * .055
+        else:
+            grow_at = apple_times[(idx - base_len) // grow]
+            snake.append(f'<g class="motion" opacity="0"><animate attributeName="opacity" dur="{duration}s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;{_kt(grow_at)};1" values="0;1;1"/><animateMotion dur="{duration}s" begin="{delay:.3f}s" repeatCount="indefinite" rotate="auto" calcMode="paced"><mpath xlink:href="#snake-track"/></animateMotion>')
+            side, opac = max(4.6, 11 - idx * .47), max(.35, 1 - idx * .055)
         if idx == 0:
             snake.append(f'<circle r="11" fill="{t["a"]}" opacity=".22"/><path d="M-6-5H3L8 0 3 5H-6Q-8 5-8 3V-3Q-8-5-6-5Z" fill="{t["a"]}"/><circle cx="3" cy="-1.8" r="1" fill="{t["eye"]}"/><circle cx="3" cy="1.8" r="1" fill="{t["eye"]}"/>')
         else:
-            side = 11 - idx * .47
-            snake.append(f'<rect x="{-side/2:.2f}" y="{-side/2:.2f}" width="{side:.2f}" height="{side:.2f}" rx="2.7" fill="{color}" opacity="{1-idx*.055:.2f}"/>')
+            snake.append(f'<rect x="{-side/2:.2f}" y="{-side/2:.2f}" width="{side:.2f}" height="{side:.2f}" rx="2.7" fill="{color}" opacity="{opac:.2f}"/>')
         snake.append('</g>')
 
     tetris_body = render_tetris_body(theme, simulate_tetris(cols, left, top), grid_plain, left, top) if arcade else []
@@ -368,9 +389,11 @@ def render(days, theme, arcade=False):
                    f'keyTimes="0;0.5;1" values="1;0;0"/>')
 
     desc = (f'A looping arcade card on @{USERNAME}’s public GitHub contribution calendar: a self-playing game of Tetris '
-            f'glides blocks across the contribution grid, then an animated snake traces it, alternating every {GAME_DURATION} '
-            f'seconds. Click the SVG to switch games. {active} active days in this snapshot.') if arcade else (
-            f'A looping arcade snake on @{USERNAME}’s public GitHub contribution calendar. {active} active days in this snapshot.')
+            f'glides blocks to the right edge of the contribution grid and clears columns, then an animated snake traces the '
+            f'grid eating apples on random cells and growing longer, alternating every {GAME_DURATION} seconds. Click the SVG '
+            f'to switch games. {active} active days in this snapshot.') if arcade else (
+            f'A looping arcade snake on @{USERNAME}’s public GitHub contribution calendar; it eats apples on random cells '
+            f'and grows longer. {active} active days in this snapshot.')
 
     script = '''<script><![CDATA[
 (function () {
