@@ -64,7 +64,7 @@ TETROMINOES = {k: tuple(_normalize(s) for s in v) for k, v in {
 }.items()}
 
 
-def simulate_tetris(cols, left, top, seed=20261224, max_pieces=26, target_cols=10):
+def simulate_tetris(cols, left, top, seed=20261224, max_pieces=40, target_cols=14):
     """Bot plays tetris on the 7-row contribution grid: pieces enter from the left, glide all the
     way right, drop, and a fully filled column (all 7 cells) clears and shifts the board right."""
     rows = 7
@@ -150,17 +150,17 @@ def simulate_tetris(cols, left, top, seed=20261224, max_pieces=26, target_cols=1
         place(spawn, 0, slide_row, spawn_time, with_opacity=True)
         cur = spawn_time
         for st in {0: [], 1: [1], 2: [1, 2], 3: [3]}[target_r]:
-            cur += 0.10
+            cur += 0.05
             place(states[st], 0, slide_row, cur)
         cx = 0
         while cx != target_c:
             cx += 1
-            cur += 0.018
+            cur += 0.009
             place(states_r, cx, slide_row, cur)
         cy = slide_row
         while cy < land:
             cy += 1
-            cur += 0.045
+            cur += 0.022
             place(states_r, target_c, cy, cur)
         lock = cur + 0.05
         for rec, (dx, dy) in zip(recs, states_r):
