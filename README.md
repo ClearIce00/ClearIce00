@@ -24,21 +24,6 @@
 - Python is my current top language on GitHub.
 - This profile is hand-crafted with pure SVG + SMIL — no templates, just code.
 
-## // stats
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=ClearIce00&amp;show_icons=true&amp;bg_color=070e20&amp;title_color=59f8d9&amp;text_color=ecf6ff&amp;icon_color=b693ff&amp;border_color=4e4087&amp;border_radius=16">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=ClearIce00&amp;show_icons=true&amp;bg_color=f8faff&amp;title_color=007b78&amp;text_color=24224b&amp;icon_color=7145df&amp;border_color=b9acef&amp;border_radius=16">
-    <img alt="ClearIce00's GitHub stats" src="https://github-readme-stats.vercel.app/api?username=ClearIce00&amp;show_icons=true&amp;bg_color=070e20&amp;title_color=59f8d9&amp;text_color=ecf6ff&amp;icon_color=b693ff&amp;border_color=4e4087&amp;border_radius=16" width="470">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=ClearIce00&amp;layout=compact&amp;langs_count=6&amp;bg_color=070e20&amp;title_color=59f8d9&amp;text_color=ecf6ff&amp;border_color=4e4087&amp;border_radius=16">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=ClearIce00&amp;layout=compact&amp;langs_count=6&amp;bg_color=f8faff&amp;title_color=007b78&amp;text_color=24224b&amp;border_color=b9acef&amp;border_radius=16">
-    <img alt="ClearIce00's top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ClearIce00&amp;layout=compact&amp;langs_count=6&amp;bg_color=070e20&amp;title_color=59f8d9&amp;text_color=ecf6ff&amp;border_color=4e4087&amp;border_radius=16" width="400">
-  </picture>
-</p>
-
 ## // contribution snake
 
 <p align="center">
