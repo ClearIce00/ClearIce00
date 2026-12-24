@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ClearIce00"><img src="https://img.shields.io/badge/GITHUB-VISIT-59f8d9?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=151435" alt="GitHub: VISIT"></a>
+  <a href="https://clearice00.github.io/"><img src="https://img.shields.io/badge/BLOG-VISIT-59f8d9?style=for-the-badge&amp;logo=astro&amp;logoColor=white&amp;labelColor=151435" alt="访问 ClearIce00 的 AI 知识库：BLOG · VISIT"></a>
   <a href="https://github.com/ClearIce00?tab=repositories"><img src="https://img.shields.io/badge/PROJECTS-EXPLORE-b693ff?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=151435" alt="Projects: EXPLORE"></a>
   <a href="https://github.com/ClearIce00?tab=repositories&amp;language=python"><img src="https://img.shields.io/badge/PYTHON-TOP%20LANGUAGE-59f8d9?style=for-the-badge&amp;logo=python&amp;logoColor=white&amp;labelColor=151435" alt="Python: TOP LANGUAGE"></a>
 </p>
