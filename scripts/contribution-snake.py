@@ -1,4 +1,4 @@
-"""Build animated SVGs (contribution snake + self-playing tetris) from the public GitHub contribution calendar."""
+"""Build animated SVGs (contribution snake + self-playing horizontal tetris) from the public GitHub contribution calendar."""
 import argparse
 import random
 from datetime import date, timedelta
@@ -12,10 +12,9 @@ USERNAME = "ClearIce00"
 GAME_DURATION = 34          # seconds per mini game
 CARD_W, CARD_H = 920, 228
 
-TETRIS_COLS, TETRIS_ROWS = 10, 14
-TETRIS_CELL, TETRIS_PITCH = 9, 11
-TETRIS_LEFT = (CARD_W - TETRIS_COLS * TETRIS_PITCH) / 2
-TETRIS_TOP = 62
+GRID_PITCH = 16
+GRID_TOP = 67
+BLOCK = 11                  # size of a grid cell / tetris block
 
 
 class Calendar(HTMLParser):
@@ -63,59 +62,67 @@ TETROMINOES = {k: tuple(_normalize(s) for s in v) for k, v in {
 }.items()}
 
 
-def _cell_pixel(col, row):
-    return (TETRIS_LEFT + col * TETRIS_PITCH + (TETRIS_PITCH - TETRIS_CELL) / 2,
-            TETRIS_TOP + row * TETRIS_PITCH + (TETRIS_PITCH - TETRIS_CELL) / 2)
-
-
-def simulate_tetris(seed=20261224, max_pieces=30, target_lines=9):
-    """Play a deterministic tetris game with a simple heuristic bot and record every motion."""
+def simulate_tetris(cols, left, top, seed=20261224, max_pieces=48, target_cols=12):
+    """Bot plays tetris on the 7-row contribution grid: pieces enter from the left, glide right,
+    drop, and a fully filled column (all 7 cells) clears and shifts the board left."""
+    rows = 7
+    half = BLOCK / 2
     rng = random.Random(seed)
-    cols, rows = TETRIS_COLS, TETRIS_ROWS
     board = [[None] * cols for _ in range(rows)]
-    pieces, records, line_log, queue = [], [], [], []
-    lines_total = score = 0
+    pieces, records, clear_log, queue = [], [], [], []
+    cleared_total = score = 0
     t = 0.30
+
+    def cell_xy(col, row):
+        return (left + col * GRID_PITCH - half, top + row * GRID_PITCH - half)
 
     def emit(rec, when, x=None, y=None, op=None):
         rec["ev"].append((when, x, y, op))
 
-    while len(pieces) < max_pieces and lines_total < target_lines:
+    while len(pieces) < max_pieces and cleared_total < target_cols:
         if not queue:
             queue = list("IOTSZJL")
             rng.shuffle(queue)
         name = queue.pop(0)
         states = TETROMINOES[name]
+        heights = []
+        for col in range(cols):
+            top_row = next((r for r in range(rows) if board[r][col]), rows)
+            heights.append(rows - top_row)
 
         best = None
         for r, cells in enumerate(states):
             w = max(dx for dx, _ in cells) + 1
-            h = max(dy for _, dy in cells)
+            h = max(dy for _, dy in cells) + 1
             for c in range(cols - w + 1):
                 if any(board[dy][c + dx] for dx, dy in cells):
                     continue
                 y = 0
-                while y + h + 1 < rows and not any(board[y + 1 + dy][c + dx] for dx, dy in cells):
+                while y + h < rows and not any(board[y + 1 + dy][c + dx] for dx, dy in cells):
                     y += 1
                 temp = [row[:] for row in board]
                 for dx, dy in cells:
                     temp[y + dy][c + dx] = name
-                full = [i for i in range(rows) if all(temp[i])]
-                kept = [row for i, row in enumerate(temp) if i not in full]
-                stacked = [[None] * cols for _ in range(len(full))] + kept
-                heights, holes = [], 0
+                full = [col for col in range(cols) if all(temp[row][col] for row in range(rows))]
+                cleared_set = set(full)
+                kept = [col for col in range(cols) if col not in cleared_set]
+                stacked = [[None] * cols for _ in range(rows)]
+                for nc, oc in enumerate(kept):
+                    for row in range(rows):
+                        stacked[row][nc] = temp[row][oc]
+                holes, placed_heights = 0, []
                 for col in range(cols):
-                    top = next((i for i in range(rows) if stacked[i][col]), rows)
-                    heights.append(rows - top)
+                    top_row = next((row for row in range(rows) if stacked[row][col]), rows)
+                    placed_heights.append(rows - top_row)
                     seen = False
-                    for i in range(rows):
-                        if stacked[i][col]:
+                    for row in range(rows):
+                        if stacked[row][col]:
                             seen = True
                         elif seen:
                             holes += 1
-                agg = sum(heights)
-                bump = sum(abs(heights[i] - heights[i + 1]) for i in range(cols - 1))
-                value = 0.76 * len(full) - 0.51 * agg - 0.36 * holes - 0.18 * bump - 0.001 * c
+                agg = sum(placed_heights)
+                bump = sum(abs(placed_heights[i] - placed_heights[i + 1]) for i in range(cols - 1))
+                value = 14.0 * len(full) - 0.55 * agg - 4.0 * holes - 0.35 * bump - 0.001 * c
                 if best is None or value > best[0]:
                     best = (value, r, c, y)
         if best is None:
@@ -123,73 +130,76 @@ def simulate_tetris(seed=20261224, max_pieces=30, target_lines=9):
         _, target_r, target_c, land = best
         states_r = states[target_r]
         spawn = states[0]
-        spawn_w = max(dx for dx, _ in spawn) + 1
-        spawn_x = (cols - spawn_w) // 2
+        h_spawn = max(dy for _, dy in spawn) + 1
+        w_rot = max(dx for dx, _ in states_r) + 1
+        h_rot = max(dy for _, dy in states_r) + 1
+        # glide altitude: keep the piece above every stack column it passes on its way right
+        slide_row = max(0, rows - max(heights[:target_c + w_rot]) - max(h_rot, h_spawn))
 
         recs = [{"name": name, "ev": [], "col": None, "row": None} for _ in range(4)]
         records.extend(recs)
         spawn_time = t
 
-        def place(recs_list, state, ox, oy, when, with_opacity=False):
-            for rec, (dx, dy) in zip(recs_list, state):
-                x, y = _cell_pixel(ox + dx, oy + dy)
+        def place(state, ox, oy, when, with_opacity=False):
+            for rec, (dx, dy) in zip(recs, state):
+                x, y = cell_xy(ox + dx, oy + dy)
                 emit(rec, when, x=x, y=y, op=1.0 if with_opacity else None)
 
-        place(recs, spawn, spawn_x, 0, spawn_time, with_opacity=True)
+        place(spawn, 0, slide_row, spawn_time, with_opacity=True)
         cur = spawn_time
-
         for st in {0: [], 1: [1], 2: [1, 2], 3: [3]}[target_r]:
-            cur += 0.11
-            place(recs, states[st], spawn_x, 0, cur)
-        cx, cells_now = spawn_x, states[target_r]
+            cur += 0.10
+            place(states[st], 0, slide_row, cur)
+        cx = 0
         while cx != target_c:
-            cx += 1 if target_c > cx else -1
-            cur += 0.075
-            place(recs, states_r, cx, 0, cur)
-        cells_now = states_r
-        cy, drop_x = 0, cx
+            cx += 1
+            cur += 0.055
+            place(states_r, cx, slide_row, cur)
+        cy = slide_row
         while cy < land:
             cy += 1
             cur += 0.045
-            place(recs, cells_now, drop_x, cy, cur)
+            place(states_r, target_c, cy, cur)
         lock = cur + 0.05
-        for rec, (dx, dy) in zip(recs, cells_now):
-            rec["col"], rec["row"] = drop_x + dx, cy + dy
-            board[cy + dy][drop_x + dx] = rec
+        for rec, (dx, dy) in zip(recs, states_r):
+            rec["col"], rec["row"] = target_c + dx, land + dy
+            board[land + dy][target_c + dx] = rec
 
-        full = [i for i in range(rows) if all(board[i])]
+        full = [col for col in range(cols) if all(board[row][col] for row in range(rows))]
         if full:
             flash, clear_t = lock + 0.06, lock + 0.30
-            for i in full:
-                for col in range(cols):
-                    rec = board[i][col]
+            for col in full:
+                for row in range(rows):
+                    rec = board[row][col]
                     emit(rec, flash, op=0.35)
                     emit(rec, flash + 0.10, op=1.0)
                     emit(rec, clear_t, op=0.0)
-            cleared = set(full)
+            cleared_set = set(full)
             new_board = [[None] * cols for _ in range(rows)]
-            for row in range(rows):
-                if row in cleared:
+            for col in range(cols):
+                if col in cleared_set:
                     continue
-                shift = sum(1 for i in full if i > row)
-                for col in range(cols):
-                    rec = board[row][col]
-                    if rec is None:
-                        continue
-                    nr = row + shift
-                    new_board[nr][col] = rec
-                    if shift:
-                        rec["row"] = nr
-                        x, y = _cell_pixel(col, nr)
-                        emit(rec, clear_t, y=y)
+                nc = col - sum(1 for f in full if f < col)
+                if nc != col:
+                    for row in range(rows):
+                        rec = board[row][col]
+                        if rec is None:
+                            continue
+                        rec["col"] = nc
+                        x, y = cell_xy(nc, row)
+                        emit(rec, clear_t, x=x)
+                        new_board[row][nc] = rec
+                else:
+                    for row in range(rows):
+                        new_board[row][col] = board[row][col]
             board = new_board
-            lines_total += len(full)
-            score += (0, 100, 300, 500, 800)[len(full)]
-            line_log.append((clear_t, lines_total, score))
+            cleared_total += len(full)
+            score += {1: 100, 2: 300, 3: 500, 4: 800}.get(len(full), 1000)
+            clear_log.append((clear_t, cleared_total, score))
             t = clear_t + 0.35
         else:
             t = lock + 0.20
-        pieces.append({"name": name, "spawn": spawn_time, "cells": spawn})
+        pieces.append({"name": name, "spawn": spawn_time})
 
     content_end = t
     fade = content_end + 0.35
@@ -198,13 +208,16 @@ def simulate_tetris(seed=20261224, max_pieces=30, target_lines=9):
         emit(rec, fade, op=0.0)
     snapshot = [(col, row, rec["name"]) for row, line in enumerate(board)
                 for col, rec in enumerate(line) if rec is not None]
-    return {"records": records, "pieces": pieces, "line_log": line_log,
-            "total": total, "snapshot": snapshot}
+    return {"records": records, "clear_log": clear_log, "total": total, "snapshot": snapshot}
 
 
 def _fmt(v):
     s = f"{v:.2f}".rstrip("0").rstrip(".")
     return s if s not in ("", "-0") else "0"
+
+
+def _kt(f):
+    return f"{f:.5f}".rstrip("0").rstrip(".") or "0"
 
 
 def _cell_animations(rec, total):
@@ -233,16 +246,12 @@ def _cell_animations(rec, total):
             pts.append((f, v))
         if pts[-1][0] < 1.0:
             pts.append((1.0, pts[-1][1]))
-        key_times = ";".join(f"{f:.5f}".rstrip("0").rstrip(".") for f, _ in pts)
+        key_times = ";".join(_kt(f) for f, _ in pts)
         values = ";".join(_fmt(v) for _, v in pts)
         attr = "opacity" if key == "op" else key
         anims.append(f'<animate attributeName="{attr}" dur="{GAME_DURATION}s" repeatCount="indefinite" '
                      f'calcMode="discrete" keyTimes="{key_times}" values="{values}"/>')
     return init_x, init_y, "".join(anims)
-
-
-def _kt(f):
-    return f"{f:.5f}".rstrip("0").rstrip(".") or "0"
 
 
 def _gate(j, n, start, end):
@@ -258,73 +267,38 @@ def _gate(j, n, start, end):
                f'calcMode="discrete" keyTimes="0;{_kt(start)};{_kt(end)};1" values="0;1;0;0"/>')
 
 
-def render_tetris_body(theme, sim):
+def render_tetris_body(theme, sim, grid_plain, left, top):
     t = THEMES[theme]
     pal = t["piece"]
     total = sim["total"]
     frac = lambda when: when / total
+    half = BLOCK / 2
     out = []
-
-    frame_w = TETRIS_COLS * TETRIS_PITCH + 14
-    frame_h = TETRIS_ROWS * TETRIS_PITCH + 14
-    out.append(f'<text x="210" y="37" fill="{t["dim"]}" font-size="11" letter-spacing="1.4">/ AUTO TETRIS</text>')
-    out.append(f'<rect x="{_fmt(TETRIS_LEFT - 7)}" y="{TETRIS_TOP - 7}" width="{frame_w}" height="{frame_h}" rx="11" fill="{t["bg"]}" fill-opacity=".55" stroke="{t["border"]}" stroke-opacity=".85"/>')
-    out.append(f'<rect x="{_fmt(TETRIS_LEFT)}" y="{TETRIS_TOP}" width="{TETRIS_COLS * TETRIS_PITCH}" height="{TETRIS_ROWS * TETRIS_PITCH}" fill="url(#cellgrid)"/>')
-
+    out.append(f'<text x="210" y="37" fill="{t["dim"]}" font-size="11" letter-spacing="1.4">/ AUTO TETRIS · RUNS RIGHT</text>')
+    out.extend(grid_plain)
     for rec in sim["records"]:
         ix, iy, anims = _cell_animations(rec, total)
-        out.append(f'<rect class="motion" x="{_fmt(ix)}" y="{_fmt(iy)}" width="{TETRIS_CELL}" height="{TETRIS_CELL}" rx="2" fill="{pal[rec["name"]]}" opacity="0">{anims}</rect>')
-
-    still = [f'<g class="still">']
+        out.append(f'<rect class="motion" x="{_fmt(ix)}" y="{_fmt(iy)}" width="{BLOCK}" height="{BLOCK}" rx="2.6" fill="{pal[rec["name"]]}" opacity="0">{anims}</rect>')
+    out.append('<g class="still">')
     for col, row, name in sim["snapshot"]:
-        still.append(f'<rect x="{_fmt(TETRIS_LEFT + col * TETRIS_PITCH + 1)}" y="{_fmt(TETRIS_TOP + row * TETRIS_PITCH + 1)}" width="{TETRIS_CELL}" height="{TETRIS_CELL}" rx="2" fill="{pal[name]}"/>')
-    still.append('</g>')
-    out.extend(still)
+        x, y = left + col * GRID_PITCH - half, top + row * GRID_PITCH - half
+        out.append(f'<rect x="{_fmt(x)}" y="{_fmt(y)}" width="{BLOCK}" height="{BLOCK}" rx="2.6" fill="{pal[name]}"/>')
+    out.append('</g>')
+    out.append(f'<rect x="28" y="194" width="864" height="3" rx="1.5" fill="{t["grid"][0]}"/><rect class="motion" x="28" y="194" height="3" rx="1.5" fill="url(#signal)"><animate attributeName="width" from="0" to="864" dur="{GAME_DURATION}s" repeatCount="indefinite"/></rect>')
+    out.append(f'<text x="28" y="213" fill="{t["dim"]}" font-size="10" letter-spacing="1.2">AUTO TETRIS · SELF-PLAYING</text>')
 
-    hx = 282
-    out.append(f'<circle cx="{hx}" cy="80" r="3.2" fill="{t["a"]}"><animate attributeName="opacity" values="1;.25;1" dur="1.4s" repeatCount="indefinite"/></circle>')
-    out.append(f'<text x="{hx + 10}" y="84" fill="{t["a"]}" font-weight="800" font-size="13" letter-spacing="1.6">AUTO PLAY</text>')
-    out.append(f'<text x="{hx}" y="112" fill="{t["dim"]}" font-size="10" letter-spacing="1.4">LINES</text>')
-
-    log = sim["line_log"]
+    log = sim["clear_log"]
     if log:
-        line_states = [(0.0, frac(log[0][0]), (0, 0))]
+        states = [(0.0, frac(log[0][0]), (0, 0))]
         for idx, (clear_t, lines_n, score_n) in enumerate(log):
             end = frac(log[idx + 1][0]) if idx + 1 < len(log) else None
-            line_states.append((frac(clear_t), end, (lines_n, score_n)))
+            states.append((frac(clear_t), end, (lines_n, score_n)))
     else:
-        line_states = [(0.0, None, (0, 0))]
-
-    for j, (start, end, (lines_n, score_n)) in enumerate(line_states):
-        init, anim = _gate(j, len(line_states), start, end)
-        out.append(f'<text x="{hx}" y="140" fill="{t["text"]}" font-weight="800" font-size="26" letter-spacing="1" opacity="{init}">{lines_n:02d}{anim}</text>')
-
-    out.append(f'<text x="{hx}" y="176" fill="{t["dim"]}" font-size="10" letter-spacing="1.4">SCORE</text>')
-    for j, (start, end, (lines_n, score_n)) in enumerate(line_states):
-        init, anim = _gate(j, len(line_states), start, end)
-        out.append(f'<text x="{hx}" y="198" fill="{t["text"]}" font-size="15" font-weight="700" letter-spacing="1" opacity="{init}">{score_n:06d}{anim}</text>')
-
-    nx, ny = 574, 94
-    out.append(f'<text x="{nx}" y="84" fill="{t["dim"]}" font-size="10" letter-spacing="1.4">NEXT</text>')
-    out.append(f'<rect x="{nx}" y="{ny}" width="48" height="48" rx="8" fill="{t["bg"]}" fill-opacity=".45" stroke="{t["border"]}" stroke-opacity=".85"/>')
-    pieces = sim["pieces"]
-    for j, piece in enumerate(pieces):
-        start = 0.0 if j == 0 else frac(pieces[j - 1]["spawn"])
-        end = frac(piece["spawn"]) if j < len(pieces) - 1 else None
-        init, anim = _gate(j, len(pieces), start, end)
-        cells = piece["cells"]
-        w = max(dx for dx, _ in cells) + 1
-        h = max(dy for _, dy in cells) + 1
-        pv, pp = 7, 8
-        ox = nx + 24 - w * pp / 2
-        oy = ny + 24 - h * pp / 2
-        rects = "".join(f'<rect x="{_fmt(ox + dx * pp)}" y="{_fmt(oy + dy * pp)}" width="{pv}" height="{pv}" rx="1.6" fill="{pal[piece["name"]]}"/>' for dx, dy in cells)
-        out.append(f'<g opacity="{init}">{anim}{rects}</g>')
-    out.append(f'<text x="{nx}" y="172" fill="{t["dim"]}" font-size="10" letter-spacing="1.4">LEVEL 01</text>')
-    out.append(f'<text x="{nx}" y="190" fill="{t["dim"]}" font-size="10" letter-spacing="1.2">10 × 14 BOT</text>')
-
-    out.append(f'<text x="28" y="213" fill="{t["dim"]}" font-size="10" letter-spacing="1.2">AUTO TETRIS · SELF-PLAYING</text>')
-    out.append(f'<text x="892" y="213" text-anchor="end" fill="{t["dim"]}" font-size="10" letter-spacing="1.1">{USERNAME.upper()} / ARCADE MODE</text>')
+        states = [(0.0, None, (0, 0))]
+    for j, (start, end, (lines_n, score_n)) in enumerate(states):
+        init, anim = _gate(j, len(states), start, end)
+        text = f"SCORE {score_n:06d} · CLEARS {lines_n:02d}"
+        out.append(f'<text x="892" y="213" text-anchor="end" fill="{t["dim"]}" font-size="10" letter-spacing="1.1" opacity="{init}">{text}{anim}</text>')
     return out
 
 
@@ -334,7 +308,7 @@ def render(days, theme, arcade=False):
     sunday = first - timedelta(days=(first.weekday() + 1) % 7)
     cols = (last - sunday).days // 7 + 1
     width, height = CARD_W, CARD_H
-    pitch, top = 16, 67
+    pitch, top = GRID_PITCH, GRID_TOP
     left = (width - (cols - 1) * pitch) / 2
     xy = lambda cell: (left + pitch * cell[0], top + pitch * cell[1])
     route = [(x, y) for y in range(7) for x in (range(cols) if y % 2 == 0 else range(cols - 1, -1, -1))]
@@ -349,6 +323,7 @@ def render(days, theme, arcade=False):
     active = sum(level > 0 for level in days.values())
 
     snake = []
+    grid_plain = []
     snake.append(f'<text x="210" y="37" fill="{t["dim"]}" font-size="11" letter-spacing="1.4">/ CONTRIBUTION SNAKE</text>')
     for x, y in route:
         px, py = xy((x, y))
@@ -356,15 +331,18 @@ def render(days, theme, arcade=False):
         if day not in days:
             continue
         level = days[day]
-        box = f'<rect x="{px-5.5:g}" y="{py-5.5:g}" width="11" height="11" rx="2.6" fill="{t["grid"][level]}"'
+        box = f'<rect x="{px-5.5:g}" y="{py-5.5:g}" width="{BLOCK}" height="{BLOCK}" rx="2.6" fill="{t["grid"][level]}"'
+        grid_plain.append(box + "/>")
         if level:
-            p = order[(x, y)] / (len(track) - 1)
-            before = max(0, p - .001)
-            after = min(.999, p + .006)
-            if before < after:
-                snake.append(f'{box} class="motion"><animate attributeName="opacity" dur="{duration}s" repeatCount="indefinite" values="1;1;.12;.12" keyTimes="0;{before:.5f};{after:.5f};1"/></rect>')
-                snake.append(f'{box} class="still"/>')
-                continue
+            p = order.get((x, y))
+            if p is not None:
+                p = p / (len(track) - 1)
+                before = max(0, p - .001)
+                after = min(.999, p + .006)
+                if before < after:
+                    snake.append(f'{box} class="motion"><animate attributeName="opacity" dur="{duration}s" repeatCount="indefinite" values="1;1;.12;.12" keyTimes="0;{before:.5f};{after:.5f};1"/></rect>')
+                    snake.append(f'{box} class="still"/>')
+                    continue
         snake.append(box + "/>")
     snake.append(f'<rect x="28" y="194" width="864" height="3" rx="1.5" fill="{t["grid"][0]}"/><rect class="motion" x="28" y="194" height="3" rx="1.5" fill="url(#signal)"><animate attributeName="width" from="0" to="864" dur="{duration}s" repeatCount="indefinite"/></rect>')
     snake.append(f'<text x="28" y="213" fill="{t["dim"]}" font-size="10" letter-spacing="1.2">GITHUB CONTRIBUTION GRID</text><text x="892" y="213" text-anchor="end" fill="{t["dim"]}" font-size="10" letter-spacing="1.1">{active:03d} ACTIVE DAYS</text>')
@@ -381,23 +359,33 @@ def render(days, theme, arcade=False):
             snake.append(f'<rect x="{-side/2:.2f}" y="{-side/2:.2f}" width="{side:.2f}" height="{side:.2f}" rx="2.7" fill="{color}" opacity="{1-idx*.055:.2f}"/>')
         snake.append('</g>')
 
-    tetris_body = render_tetris_body(theme, simulate_tetris()) if arcade else []
-
-    grid_pattern = ""
-    if arcade:
-        grid_pattern = (f'<pattern id="cellgrid" x="{_fmt(TETRIS_LEFT)}" y="{TETRIS_TOP}" width="{TETRIS_PITCH}" height="{TETRIS_PITCH}" '
-                        f'patternUnits="userSpaceOnUse"><rect x="1" y="1" width="{TETRIS_CELL}" height="{TETRIS_CELL}" rx="2" fill="{t["grid"][0]}" opacity=".55"/></pattern>')
+    tetris_body = render_tetris_body(theme, simulate_tetris(cols, left, top), grid_plain, left, top) if arcade else []
 
     cycle = GAME_DURATION * 2
     gate_snake = (f'<animate attributeName="opacity" dur="{cycle}s" repeatCount="indefinite" calcMode="discrete" '
-                  f'keyTimes="0;0.5;1" values="1;0;0"/>')
+                  f'keyTimes="0;0.5;1" values="0;1;1"/>')
     gate_tetris = (f'<animate attributeName="opacity" dur="{cycle}s" repeatCount="indefinite" calcMode="discrete" '
-                   f'keyTimes="0;0.5;1" values="0;1;1"/>')
+                   f'keyTimes="0;0.5;1" values="1;0;0"/>')
 
-    desc = (f'A looping arcade card on @{USERNAME}’s public GitHub contribution calendar: an animated snake traces the '
-            f'contribution grid, then a self-playing game of Tetris takes over, alternating every {GAME_DURATION} seconds. '
-            f'{active} active days in this snapshot.') if arcade else (
+    desc = (f'A looping arcade card on @{USERNAME}’s public GitHub contribution calendar: a self-playing game of Tetris '
+            f'glides blocks across the contribution grid, then an animated snake traces it, alternating every {GAME_DURATION} '
+            f'seconds. Click the SVG to switch games. {active} active days in this snapshot.') if arcade else (
             f'A looping arcade snake on @{USERNAME}’s public GitHub contribution calendar. {active} active days in this snapshot.')
+
+    script = '''<script><![CDATA[
+(function () {
+  var svg = document.documentElement;
+  if (!svg || typeof svg.setCurrentTime !== "function") { svg = document.querySelector("svg"); }
+  if (!svg || typeof svg.setCurrentTime !== "function") { return; }
+  var CYCLE = 68, HALF = 34;
+  svg.addEventListener("click", function () {
+    var now = svg.getCurrentTime();
+    var phase = now % CYCLE;
+    var offset = phase % HALF;
+    svg.setCurrentTime(phase < HALF ? HALF + offset : offset);
+  });
+})();
+]]></script>''' if arcade else ""
 
     output = [f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
 <title id="title">Neon Trace: contribution snake{' + auto tetris' if arcade else ''}</title>
@@ -406,13 +394,13 @@ def render(days, theme, arcade=False):
   <linearGradient id="panel" x2="1" y2="1"><stop stop-color="{t['bg']}"/><stop offset="1" stop-color="{t['end']}"/></linearGradient>
   <linearGradient id="signal"><stop stop-color="{t['a']}"/><stop offset=".55" stop-color="{t['b']}"/><stop offset="1" stop-color="{t['c']}"/></linearGradient>
   <pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="{t['b']}" opacity=".29"/></pattern>
-  {grid_pattern}
   <radialGradient id="halo"><stop stop-color="{t['a']}" stop-opacity=".20"/><stop offset="1" stop-color="{t['a']}" stop-opacity="0"/></radialGradient>
   <path id="snake-track" d="{path}"/>
   <clipPath id="card"><rect x="1" y="1" width="918" height="226" rx="19"/></clipPath>
 </defs>
 <style>
   text {{ font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }}
+  svg {{ cursor: pointer; }}
   .still {{display:none}}
   @media (prefers-reduced-motion: reduce) {{.motion{{display:none}} .still{{display:inline}}}}
 </style>
@@ -429,14 +417,12 @@ def render(days, theme, arcade=False):
         output.append(f'''  <g fill="none" stroke="{t['border']}" stroke-width="1.2"><rect x="736" y="21" width="68" height="22" rx="11"/><rect x="810" y="21" width="70" height="22" rx="11"/></g>
   <text x="770" y="36.5" text-anchor="middle" fill="{t['dim']}" font-weight="700" font-size="10.5" letter-spacing="1.1">SNAKE</text>
   <text x="845" y="36.5" text-anchor="middle" fill="{t['dim']}" font-weight="700" font-size="10.5" letter-spacing="1.1">TETRIS</text>
-''')
-        # active pill overlays follow each scene
-        output.append(f'''  <g>{gate_snake}<rect x="736" y="21" width="68" height="22" rx="11" fill="url(#signal)"/><text x="770" y="36.5" text-anchor="middle" fill="{t['bg']}" font-weight="800" font-size="10.5" letter-spacing="1.1">SNAKE</text></g>
-  <g>{gate_tetris}<rect x="810" y="21" width="70" height="22" rx="11" fill="url(#signal)"/><text x="845" y="36.5" text-anchor="middle" fill="{t['bg']}" font-weight="800" font-size="10.5" letter-spacing="1.1">TETRIS</text></g>''')
-    output.append('  <g id="scene-snake">' + (gate_snake if arcade else '') + "\n    " + "\n    ".join(snake) + "\n  </g>")
+  <g>{gate_tetris}<rect x="810" y="21" width="70" height="22" rx="11" fill="url(#signal)"/><text x="845" y="36.5" text-anchor="middle" fill="{t['bg']}" font-weight="800" font-size="10.5" letter-spacing="1.1">TETRIS</text></g>
+  <g>{gate_snake}<rect x="736" y="21" width="68" height="22" rx="11" fill="url(#signal)"/><text x="770" y="36.5" text-anchor="middle" fill="{t['bg']}" font-weight="800" font-size="10.5" letter-spacing="1.1">SNAKE</text></g>''')
     if arcade:
         output.append('  <g id="scene-tetris">' + gate_tetris + "\n    " + "\n    ".join(tetris_body) + "\n  </g>")
-    output.append(f'</g><rect x=".75" y=".75" width="918.5" height="226.5" rx="19" fill="none" stroke="{t["border"]}" stroke-width="1.5"/></svg>')
+    output.append('  <g id="scene-snake">' + (gate_snake if arcade else '') + "\n    " + "\n    ".join(snake) + "\n  </g>")
+    output.append(f'</g><rect x=".75" y=".75" width="918.5" height="226.5" rx="19" fill="none" stroke="{t["border"]}" stroke-width="1.5"/>{script}</svg>')
     return "\n".join(output) + "\n"
 
 

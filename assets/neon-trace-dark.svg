@@ -5,13 +5,13 @@
   <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#070e20"/><stop offset="1" stop-color="#151435"/></linearGradient>
   <linearGradient id="signal"><stop stop-color="#59f8d9"/><stop offset=".55" stop-color="#b693ff"/><stop offset="1" stop-color="#ed8eff"/></linearGradient>
   <pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#b693ff" opacity=".29"/></pattern>
-  
   <radialGradient id="halo"><stop stop-color="#59f8d9" stop-opacity=".20"/><stop offset="1" stop-color="#59f8d9" stop-opacity="0"/></radialGradient>
   <path id="snake-track" d="M844,67 L860,67 L876,67 L876,83 L860,83 L844,83 L844,99 L860,99 L876,99 L876,115 L860,115 L844,115 L844,131 L860,131 L876,131 L876,147 L860,147 L844,147 L844,163 L860,163 L876,163"/>
   <clipPath id="card"><rect x="1" y="1" width="918" height="226" rx="19"/></clipPath>
 </defs>
 <style>
   text { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  svg { cursor: pointer; }
   .still {display:none}
   @media (prefers-reduced-motion: reduce) {.motion{display:none} .still{display:inline}}
 </style>
