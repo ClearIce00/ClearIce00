@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="920" height="260" viewBox="0 0 920 260" role="img" aria-labelledby="title desc">
 <title id="title">Neon Trace · Token 用量</title>
-<desc id="desc">2026-12-26 · 累计 1,411,982,813 Token，Qoder 1,328,003,243，Codex 83,979,570。今日已统计 0，Qoder 0，Codex 待同步。</desc>
+<desc id="desc">2026-12-26 · 累计 1,435,893,195 Token，Qoder 1,341,835,717，Codex 94,057,478。今日已统计 1,657,039，Qoder 1,657,039，Codex 待同步。</desc>
 <defs>
   <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#070e20"/><stop offset="1" stop-color="#151435"/></linearGradient>
   <linearGradient id="signal"><stop stop-color="#59f8d9"/><stop offset=".55" stop-color="#b693ff"/><stop offset="1" stop-color="#ed8eff"/></linearGradient>
@@ -26,20 +26,20 @@
   <text x="42" y="38" fill="#ecf6ff" font-weight="800" font-size="22" letter-spacing="1.1">NEON TRACE</text>
   <style>text {font-family: ui-monospace, SFMono-Regular, Consolas, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;}</style>
   <text x="210" y="37" fill="#a0abd2" font-size="11" letter-spacing="1.4">/ TOKEN USAGE</text>
-  <text x="878" y="36" text-anchor="end" fill="#a0abd2" font-size="13">更新 2026-12-26 <tspan id="updated">00:05</tspan> · UTC+8</text>
+  <text x="878" y="36" text-anchor="end" fill="#a0abd2" font-size="13">更新 2026-12-26 <tspan id="updated">02:05</tspan> · UTC+8</text>
   <g transform="translate(42,0)">
     <text y="72" fill="#a0abd2" font-size="14">累计用量</text>
-    <text y="109" font-size="36" font-weight="bold" fill="#ecf6ff">14.12<tspan dx="6" font-size="22">亿</tspan></text>
+    <text y="109" font-size="36" font-weight="bold" fill="#ecf6ff">14.36<tspan dx="6" font-size="22">亿</tspan></text>
     <circle cy="127" r="4" fill="#59f8d9"/>
-    <text x="11" y="132" font-size="13" fill="#ecf6ff">Qoder 13.28 亿</text>
+    <text x="11" y="132" font-size="13" fill="#ecf6ff">Qoder 13.42 亿</text>
     <circle cx="139" cy="127" r="4" fill="#b693ff"/>
-    <text x="150" y="132" font-size="13" fill="#ecf6ff">Codex 8398.0 万</text>
+    <text x="150" y="132" font-size="13" fill="#ecf6ff">Codex 9405.7 万</text>
   </g>
   <g transform="translate(332,0)">
     <text y="72" fill="#a0abd2" font-size="14">今日已统计</text>
-    <text y="109" font-size="36" font-weight="bold" fill="#ecf6ff">0<tspan dx="6" font-size="22"></tspan></text>
+    <text y="109" font-size="36" font-weight="bold" fill="#ecf6ff">165.7<tspan dx="6" font-size="22">万</tspan></text>
     <circle cy="127" r="4" fill="#59f8d9"/>
-    <text x="11" y="132" font-size="13" fill="#ecf6ff">Qoder 0</text>
+    <text x="11" y="132" font-size="13" fill="#ecf6ff">Qoder 165.7 万</text>
     <circle cx="139" cy="127" r="4" fill="#b693ff"/>
     <text x="150" y="132" font-size="13" fill="#ecf6ff">Codex 待同步</text>
   </g>
@@ -129,11 +129,17 @@
       <rect x="562" y="222.12" width="10" height="3.88" fill="url(#qoder)"/>
       <rect x="562" y="218.73" width="10" height="3.39" fill="url(#codex)"/>
     </g>
-    <g class="day"><title>2026-12-25 · Qoder 185,859,011 · Codex 25,030,402</title>
-      <rect x="579" y="215.22" width="10" height="10.78" fill="url(#qoder)"/>
-      <rect x="579" y="213.77" width="10" height="1.45" fill="url(#codex)"/>
+    <g class="day"><title>2026-12-25 · Qoder 198,034,446 · Codex 35,108,310</title>
+      <rect x="579" y="214.51" width="10" height="11.49" fill="url(#qoder)"/>
+      <rect x="579" y="212.48" width="10" height="2.04" fill="url(#codex)"/>
     </g>
-    <g class="day"><title>2026-12-26 · Qoder 0 · Codex 待同步</title>
+    <g class="day"><title>2026-12-26 · Qoder 1,657,039 · Codex 待同步</title>
+      <rect x="596" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
+      <circle cx="601" cy="225.00" r="3.5" fill="#ecf6ff"/>
+      <circle class="motion" cx="601" cy="225.00" r="7" fill="none" stroke="#59f8d9">
+        <animate attributeName="r" values="4;10" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values=".9;0" dur="2s" repeatCount="indefinite"/>
+      </circle>
       <text x="601" y="243" text-anchor="middle">12/26</text>
     </g>
   </g>
@@ -143,7 +149,7 @@
     <circle r="68" fill="none" stroke="#4e4087" stroke-width="15" opacity=".5"/>
     <circle r="68" fill="none" stroke="url(#qoder)" stroke-width="15" opacity="1"/>
     <circle r="68" fill="none" stroke="url(#codex)" stroke-width="15" pathLength="100"
-            stroke-dasharray="5.9476 100" transform="rotate(-90)"/>
+            stroke-dasharray="6.5505 100" transform="rotate(-90)"/>
     <circle r="53" fill="none" stroke="#4e4087" opacity=".65"/>
     <g class="motion">
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>
@@ -152,7 +158,7 @@
       <circle cx="68" r="4" fill="#ecf6ff"/>
     </g>
     <text y="-13" font-size="13" fill="#a0abd2">Codex 累计占比</text>
-    <text y="21" font-size="29" font-weight="bold" fill="#ecf6ff">5.95%</text>
-    <text y="95" font-size="14" fill="#a0abd2">Qoder 94.05%</text>
+    <text y="21" font-size="29" font-weight="bold" fill="#ecf6ff">6.55%</text>
+    <text y="95" font-size="14" fill="#a0abd2">Qoder 93.45%</text>
   </g>
 </g><rect x=".75" y=".75" width="918.5" height="258.5" rx="19" fill="none" stroke="#4e4087" stroke-width="1.5"/></svg>
