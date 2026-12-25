@@ -31,8 +31,8 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/neon-trace-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/neon-trace-light.svg">
-    <img alt="Neon Trace contribution snake: a neon snake crosses ClearIce00's contribution grid, eating apples on random cells and growing longer" src="assets/neon-trace-light.svg" width="920">
+    <img alt="ClearIce00 近 365 天的每日 Git 提交次数和贪吃蛇动画" src="assets/neon-trace-light.svg" width="920">
   </picture>
 </p>
 
-<p align="center"><sub>The snake lives on my contribution grid — it eats apples on random cells and grows longer. Regenerated daily by GitHub Actions.</sub></p>
+<p align="center"><sub>每格代表一天，数字为北京时间当日的 Git 提交次数，空格表示 0 次。统计个人公开非派生仓库的默认分支，按提交 SHA 去重，排除机器人提交。主页推送时触发刷新，GitHub Actions 每 5 分钟检查一次。</sub></p>
