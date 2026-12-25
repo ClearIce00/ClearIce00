@@ -3,17 +3,18 @@ import argparse
 import json
 import os
 import random
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from itertools import count
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+from neon import BEIJING, CARD_W, THEMES, frame
+
 
 USERNAME = "ClearIce00"
-BEIJING = timezone(timedelta(hours=8))
 GAME_DURATION = 34          # 每轮秒数
-CARD_W, CARD_H = 920, 228
+CARD_H = 228
 
 GRID_PITCH = 16
 GRID_TOP = 67
@@ -59,20 +60,6 @@ def commit_counts(today):
             if error.code != 409:
                 raise
     return days
-
-
-THEMES = {
-    "dark": dict(bg="#070e20", end="#151435", border="#4e4087", text="#ecf6ff", dim="#a0abd2",
-                 grid=["#202943", "#27496c", "#386c95", "#8472ed", "#a991ff"],
-                 ink=["", "#fff", "#fff", "#101433", "#101433"],
-                 a="#59f8d9", b="#b693ff", c="#ed8eff", eye="#081321",
-                 apple="#ff5d7a", leaf="#7ef2a8"),
-    "light": dict(bg="#f8faff", end="#ede9ff", border="#b9acef", text="#24224b", dim="#575888",
-                  grid=["#dbe2f5", "#a8cfed", "#76aedb", "#8b74df", "#6242bb"],
-                  ink=["", "#101433", "#101433", "#fff", "#fff"],
-                  a="#007b78", b="#7145df", c="#b1269d", eye="#ffffff",
-                  apple="#e03358", leaf="#1f9d4c")
-}
 
 
 def _kt(f):
@@ -156,37 +143,12 @@ def render(days, theme):
 
     desc = f'@{USERNAME} · {first} 至 {last} 共 {sum(days.values())} 次提交，活跃 {active} 天，今天 {days[last]} 次。'
 
-    output = [f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
-<title id="title">Neon Trace · 每日 Git 提交次数</title>
-<desc id="desc">{desc}</desc>
-<defs>
-  <linearGradient id="panel" x2="1" y2="1"><stop stop-color="{t['bg']}"/><stop offset="1" stop-color="{t['end']}"/></linearGradient>
-  <linearGradient id="signal"><stop stop-color="{t['a']}"/><stop offset=".55" stop-color="{t['b']}"/><stop offset="1" stop-color="{t['c']}"/></linearGradient>
-  <pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="{t['b']}" opacity=".29"/></pattern>
-  <radialGradient id="halo"><stop stop-color="{t['a']}" stop-opacity=".20"/><stop offset="1" stop-color="{t['a']}" stop-opacity="0"/></radialGradient>
-  <path id="snake-track" d="{path}"/>
-  <clipPath id="card"><rect x="1" y="1" width="918" height="226" rx="19"/></clipPath>
-</defs>
-<style>
-  text {{ font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }}
-  @media (prefers-reduced-motion: reduce) {{
-    .motion {{display:none}}
-    .cell rect {{opacity:1 !important}}
-    .cell text {{fill:var(--ink) !important}}
-  }}
-</style>
-<g clip-path="url(#card)">
-  <rect width="920" height="228" fill="url(#panel)"/>
-  <rect width="920" height="228" fill="url(#mesh)"/>
-  <ellipse cx="134" cy="20" rx="304" ry="112" fill="url(#halo)"/>
-  <path d="M22 52H898 M22 180H898" stroke="{t['border']}" opacity=".64"/>
-  <path d="M24 11H166 M754 217H896" stroke="url(#signal)" stroke-width="2.6"/>
-  <path d="M25 27l5 5-5 5-5-5z M895 27l5 5-5 5-5-5z" fill="url(#signal)"/>
-  <text x="42" y="38" fill="{t['text']}" font-weight="800" font-size="22" letter-spacing="1.1">NEON TRACE</text>
-''']
-    output.append('  <g id="scene-snake">\n    ' + "\n    ".join(snake) + "\n  </g>")
-    output.append(f'</g><rect x=".75" y=".75" width="918.5" height="226.5" rx="19" fill="none" stroke="{t["border"]}" stroke-width="1.5"/></svg>')
-    return "\n".join(output) + "\n"
+    body = '\n  <g id="scene-snake">\n    ' + "\n    ".join(snake) + "\n  </g>"
+    return frame(
+        theme, height, "Neon Trace · 每日 Git 提交次数", desc, body,
+        defs=f'<path id="snake-track" d="{path}"/>', divider="M22 180H898",
+        reduced_css="\n    .cell rect {opacity:1 !important}\n    .cell text {fill:var(--ink) !important}",
+    )
 
 
 def main():

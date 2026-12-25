@@ -25,6 +25,18 @@
   <a href="https://github.com/ClearIce00">GitHub profile</a>
 </p>
 
+## // Token 用量
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ClearIce00/ClearIce00/token-stats/assets/token-stats-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ClearIce00/ClearIce00/token-stats/assets/token-stats-light.svg">
+    <img alt="Qoder 与 Codex 的累计和今日 Token 用量、近 30 天趋势及累计占比" src="https://raw.githubusercontent.com/ClearIce00/ClearIce00/token-stats/assets/token-stats-light.svg" width="920">
+  </picture>
+</p>
+
+<p align="center"><sub>Qoder CN 按本机输入和输出估算，Codex 取自当前工作区的个人资料。每 15 分钟检查一次，有变化时更新图表。时间为北京时间，今日数据缺失时标注「待同步」。</sub></p>
+
 ## // contribution snake
 
 <p align="center">
