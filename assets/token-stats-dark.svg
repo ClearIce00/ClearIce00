@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="920" height="260" viewBox="0 0 920 260" role="img" aria-labelledby="title desc">
 <title id="title">Neon Trace · Token 用量</title>
-<desc id="desc">2026-12-25 · 累计 1,401,814,447 Token，Qoder 1,328,003,243，Codex 73,811,204。今日用量 200,721,047，Qoder 185,859,011，Codex 14862036。</desc>
+<desc id="desc">2026-12-26 · 累计 1,411,982,813 Token，Qoder 1,328,003,243，Codex 83,979,570。今日已统计 0，Qoder 0，Codex 待同步。</desc>
 <defs>
   <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#070e20"/><stop offset="1" stop-color="#151435"/></linearGradient>
   <linearGradient id="signal"><stop stop-color="#59f8d9"/><stop offset=".55" stop-color="#b693ff"/><stop offset="1" stop-color="#ed8eff"/></linearGradient>
@@ -26,22 +26,22 @@
   <text x="42" y="38" fill="#ecf6ff" font-weight="800" font-size="22" letter-spacing="1.1">NEON TRACE</text>
   <style>text {font-family: ui-monospace, SFMono-Regular, Consolas, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;}</style>
   <text x="210" y="37" fill="#a0abd2" font-size="11" letter-spacing="1.4">/ TOKEN USAGE</text>
-  <text x="878" y="36" text-anchor="end" fill="#a0abd2" font-size="13">更新 2026-12-25 <tspan id="updated">22:05</tspan> · UTC+8</text>
+  <text x="878" y="36" text-anchor="end" fill="#a0abd2" font-size="13">更新 2026-12-26 <tspan id="updated">00:05</tspan> · UTC+8</text>
   <g transform="translate(42,0)">
     <text y="72" fill="#a0abd2" font-size="14">累计用量</text>
-    <text y="109" font-size="36" font-weight="bold" fill="#ecf6ff">14.02<tspan dx="6" font-size="22">亿</tspan></text>
+    <text y="109" font-size="36" font-weight="bold" fill="#ecf6ff">14.12<tspan dx="6" font-size="22">亿</tspan></text>
     <circle cy="127" r="4" fill="#59f8d9"/>
     <text x="11" y="132" font-size="13" fill="#ecf6ff">Qoder 13.28 亿</text>
     <circle cx="139" cy="127" r="4" fill="#b693ff"/>
-    <text x="150" y="132" font-size="13" fill="#ecf6ff">Codex 7381.1 万</text>
+    <text x="150" y="132" font-size="13" fill="#ecf6ff">Codex 8398.0 万</text>
   </g>
   <g transform="translate(332,0)">
-    <text y="72" fill="#a0abd2" font-size="14">今日用量</text>
-    <text y="109" font-size="36" font-weight="bold" fill="#ecf6ff">2.01<tspan dx="6" font-size="22">亿</tspan></text>
+    <text y="72" fill="#a0abd2" font-size="14">今日已统计</text>
+    <text y="109" font-size="36" font-weight="bold" fill="#ecf6ff">0<tspan dx="6" font-size="22"></tspan></text>
     <circle cy="127" r="4" fill="#59f8d9"/>
-    <text x="11" y="132" font-size="13" fill="#ecf6ff">Qoder 1.86 亿</text>
+    <text x="11" y="132" font-size="13" fill="#ecf6ff">Qoder 0</text>
     <circle cx="139" cy="127" r="4" fill="#b693ff"/>
-    <text x="150" y="132" font-size="13" fill="#ecf6ff">Codex 1486.2 万</text>
+    <text x="150" y="132" font-size="13" fill="#ecf6ff">Codex 待同步</text>
   </g>
   <g id="trend" font-size="12" fill="#a0abd2">
     <text x="42" y="155" font-size="13">近 30 天</text>
@@ -52,10 +52,8 @@
     <text x="88" y="201" text-anchor="end">5 亿</text>
     <path d="M99 226H609" stroke="#4e4087" opacity=".55"/>
     <text x="88" y="230" text-anchor="end">0</text>
-    <g class="day"><title>2026-11-26 · Qoder 0 · Codex —</title>
-      <text x="108" y="243" text-anchor="middle">11/26</text>
-    </g>
     <g class="day"><title>2026-11-27 · Qoder 0 · Codex —</title>
+      <text x="108" y="243" text-anchor="middle">11/27</text>
     </g>
     <g class="day"><title>2026-11-28 · Qoder 0 · Codex —</title>
     </g>
@@ -64,9 +62,9 @@
     <g class="day"><title>2026-11-30 · Qoder 0 · Codex —</title>
     </g>
     <g class="day"><title>2026-12-01 · Qoder 0 · Codex —</title>
-      <text x="193" y="243" text-anchor="middle">12/01</text>
     </g>
     <g class="day"><title>2026-12-02 · Qoder 0 · Codex —</title>
+      <text x="193" y="243" text-anchor="middle">12/02</text>
     </g>
     <g class="day"><title>2026-12-03 · Qoder 0 · Codex —</title>
     </g>
@@ -75,71 +73,68 @@
     <g class="day"><title>2026-12-05 · Qoder 0 · Codex —</title>
     </g>
     <g class="day"><title>2026-12-06 · Qoder 0 · Codex —</title>
-      <text x="278" y="243" text-anchor="middle">12/06</text>
     </g>
     <g class="day"><title>2026-12-07 · Qoder 90,661 · Codex —</title>
-      <rect x="290" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
+      <rect x="273" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
+      <text x="278" y="243" text-anchor="middle">12/07</text>
     </g>
     <g class="day"><title>2026-12-08 · Qoder 7,482,174 · Codex —</title>
-      <rect x="307" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
+      <rect x="290" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
     </g>
     <g class="day"><title>2026-12-09 · Qoder 16,554,181 · Codex —</title>
-      <rect x="324" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
+      <rect x="307" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
     </g>
     <g class="day"><title>2026-12-10 · Qoder 5,346,554 · Codex —</title>
-      <rect x="341" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
+      <rect x="324" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
     </g>
     <g class="day"><title>2026-12-11 · Qoder 4,392,617 · Codex —</title>
-      <rect x="358" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
-      <text x="363" y="243" text-anchor="middle">12/11</text>
+      <rect x="341" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
     </g>
     <g class="day"><title>2026-12-12 · Qoder 33,682 · Codex —</title>
-      <rect x="375" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
+      <rect x="358" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
+      <text x="363" y="243" text-anchor="middle">12/12</text>
     </g>
     <g class="day"><title>2026-12-13 · Qoder 0 · Codex —</title>
     </g>
     <g class="day"><title>2026-12-14 · Qoder 18,373,967 · Codex —</title>
-      <rect x="409" y="224.93" width="10" height="1.07" fill="url(#qoder)"/>
+      <rect x="392" y="224.93" width="10" height="1.07" fill="url(#qoder)"/>
     </g>
     <g class="day"><title>2026-12-15 · Qoder 1,096,695 · Codex —</title>
-      <rect x="426" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
+      <rect x="409" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
     </g>
     <g class="day"><title>2026-12-16 · Qoder 856,752 · Codex —</title>
-      <rect x="443" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
-      <text x="448" y="243" text-anchor="middle">12/16</text>
+      <rect x="426" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
     </g>
     <g class="day"><title>2026-12-17 · Qoder 951,110,334 · Codex —</title>
-      <rect x="460" y="170.84" width="10" height="55.16" fill="url(#qoder)"/>
+      <rect x="443" y="170.84" width="10" height="55.16" fill="url(#qoder)"/>
+      <text x="448" y="243" text-anchor="middle">12/17</text>
     </g>
     <g class="day"><title>2026-12-18 · Qoder 52,955,152 · Codex —</title>
-      <rect x="477" y="222.93" width="10" height="3.07" fill="url(#qoder)"/>
+      <rect x="460" y="222.93" width="10" height="3.07" fill="url(#qoder)"/>
     </g>
     <g class="day"><title>2026-12-19 · Qoder 0 · Codex —</title>
     </g>
     <g class="day"><title>2026-12-20 · Qoder 0 · Codex —</title>
     </g>
     <g class="day"><title>2026-12-21 · Qoder 251,212 · Codex —</title>
-      <rect x="528" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
-      <text x="533" y="243" text-anchor="middle">12/21</text>
+      <rect x="511" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
     </g>
     <g class="day"><title>2026-12-22 · Qoder 16,700,018 · Codex —</title>
-      <rect x="545" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
+      <rect x="528" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
+      <text x="533" y="243" text-anchor="middle">12/22</text>
     </g>
     <g class="day"><title>2026-12-23 · Qoder 0 · Codex —</title>
     </g>
     <g class="day"><title>2026-12-24 · Qoder 66,900,233 · Codex 58,459,079</title>
-      <rect x="579" y="222.12" width="10" height="3.88" fill="url(#qoder)"/>
-      <rect x="579" y="218.73" width="10" height="3.39" fill="url(#codex)"/>
+      <rect x="562" y="222.12" width="10" height="3.88" fill="url(#qoder)"/>
+      <rect x="562" y="218.73" width="10" height="3.39" fill="url(#codex)"/>
     </g>
-    <g class="day"><title>2026-12-25 · Qoder 185,859,011 · Codex 14,862,036</title>
-      <rect x="596" y="215.22" width="10" height="10.78" fill="url(#qoder)"/>
-      <rect x="596" y="214.22" width="10" height="1.00" fill="url(#codex)"/>
-      <circle cx="601" cy="214.22" r="3.5" fill="#ecf6ff"/>
-      <circle class="motion" cx="601" cy="214.22" r="7" fill="none" stroke="#59f8d9">
-        <animate attributeName="r" values="4;10" dur="2s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values=".9;0" dur="2s" repeatCount="indefinite"/>
-      </circle>
-      <text x="601" y="243" text-anchor="middle">12/25</text>
+    <g class="day"><title>2026-12-25 · Qoder 185,859,011 · Codex 25,030,402</title>
+      <rect x="579" y="215.22" width="10" height="10.78" fill="url(#qoder)"/>
+      <rect x="579" y="213.77" width="10" height="1.45" fill="url(#codex)"/>
+    </g>
+    <g class="day"><title>2026-12-26 · Qoder 0 · Codex 待同步</title>
+      <text x="601" y="243" text-anchor="middle">12/26</text>
     </g>
   </g>
   <g transform="translate(765,145)" text-anchor="middle">
@@ -148,7 +143,7 @@
     <circle r="68" fill="none" stroke="#4e4087" stroke-width="15" opacity=".5"/>
     <circle r="68" fill="none" stroke="url(#qoder)" stroke-width="15" opacity="1"/>
     <circle r="68" fill="none" stroke="url(#codex)" stroke-width="15" pathLength="100"
-            stroke-dasharray="5.2654 100" transform="rotate(-90)"/>
+            stroke-dasharray="5.9476 100" transform="rotate(-90)"/>
     <circle r="53" fill="none" stroke="#4e4087" opacity=".65"/>
     <g class="motion">
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>
@@ -157,7 +152,7 @@
       <circle cx="68" r="4" fill="#ecf6ff"/>
     </g>
     <text y="-13" font-size="13" fill="#a0abd2">Codex 累计占比</text>
-    <text y="21" font-size="29" font-weight="bold" fill="#ecf6ff">5.27%</text>
-    <text y="95" font-size="14" fill="#a0abd2">Qoder 94.73%</text>
+    <text y="21" font-size="29" font-weight="bold" fill="#ecf6ff">5.95%</text>
+    <text y="95" font-size="14" fill="#a0abd2">Qoder 94.05%</text>
   </g>
 </g><rect x=".75" y=".75" width="918.5" height="258.5" rx="19" fill="none" stroke="#4e4087" stroke-width="1.5"/></svg>
