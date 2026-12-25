@@ -9,15 +9,15 @@ $collector = Join-Path $PSScriptRoot 'token_stats.py'
 $name = 'ClearIce00-TokenStats'
 $action = New-ScheduledTaskAction -Execute $python -WorkingDirectory $root `
     -Argument ('-B -X utf8 "{0}" --publish' -f $collector)
-$trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(15) `
-    -RepetitionInterval (New-TimeSpan -Minutes 15)
+$interval = New-TimeSpan -Hours 2
+$trigger = New-ScheduledTaskTrigger -Once -At ((Get-Date) + $interval) -RepetitionInterval $interval
 $settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -StartWhenAvailable `
     -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 5)
 $principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) `
     -LogonType Interactive -RunLevel Limited
 $task = New-ScheduledTask -Action $action -Trigger $trigger -Settings $settings -Principal $principal
 
-if (-not $PSCmdlet.ShouldProcess($name, '发布 Token 图表并每 15 分钟同步一次')) {
+if (-not $PSCmdlet.ShouldProcess($name, '发布 Token 图表并每 2 小时同步一次')) {
     return $task
 }
 

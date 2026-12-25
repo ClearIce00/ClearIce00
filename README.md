@@ -33,7 +33,7 @@
   </picture>
 </p>
 
-<p align="center"><sub>Qoder CN 按本机输入和输出估算，Codex 取自当前工作区的个人资料。每 15 分钟检查一次，有变化时更新图表。时间为北京时间，今日数据缺失时标注「待同步」。</sub></p>
+<p align="center"><sub>Qoder CN 按本机输入和输出估算，Codex 取自当前工作区的个人资料。每 2 小时检查一次，有变化时更新图表。时间为北京时间，今日数据缺失时标注「待同步」。</sub></p>
 
 <p align="center">
   <picture>
