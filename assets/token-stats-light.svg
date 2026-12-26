@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="920" height="260" viewBox="0 0 920 260" role="img" aria-labelledby="title desc">
 <title id="title">Neon Trace · Token 用量</title>
-<desc id="desc">2026-12-27 · 累计 1,479,293,395 Token，Qoder 1,368,024,356，Codex 111,269,039。今日已统计 11,971,650，Qoder 11,971,650，Codex 待同步。</desc>
+<desc id="desc">2026-12-27 · 累计 1,488,972,697 Token，Qoder 1,368,024,356，Codex 120,948,341。今日已统计 11,971,650，Qoder 11,971,650，Codex 待同步。</desc>
 <defs>
   <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#f8faff"/><stop offset="1" stop-color="#ede9ff"/></linearGradient>
   <linearGradient id="signal"><stop stop-color="#007b78"/><stop offset=".55" stop-color="#7145df"/><stop offset="1" stop-color="#b1269d"/></linearGradient>
@@ -26,14 +26,14 @@
   <text x="42" y="38" fill="#24224b" font-weight="800" font-size="22" letter-spacing="1.1">NEON TRACE</text>
   <style>text {font-family: ui-monospace, SFMono-Regular, Consolas, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;}</style>
   <text x="210" y="37" fill="#575888" font-size="11" letter-spacing="1.4">/ TOKEN USAGE</text>
-  <text x="878" y="36" text-anchor="end" fill="#575888" font-size="13">更新 2026-12-27 <tspan id="updated">02:05</tspan> · UTC+8</text>
+  <text x="878" y="36" text-anchor="end" fill="#575888" font-size="13">更新 2026-12-27 <tspan id="updated">04:05</tspan> · UTC+8</text>
   <g transform="translate(42,0)">
     <text y="72" fill="#575888" font-size="14">累计用量</text>
-    <text y="109" font-size="36" font-weight="bold" fill="#24224b">14.79<tspan dx="6" font-size="22">亿</tspan></text>
+    <text y="109" font-size="36" font-weight="bold" fill="#24224b">14.89<tspan dx="6" font-size="22">亿</tspan></text>
     <circle cy="127" r="4" fill="#007b78"/>
     <text x="11" y="132" font-size="13" fill="#24224b">Qoder 13.68 亿</text>
     <circle cx="139" cy="127" r="4" fill="#7145df"/>
-    <text x="150" y="132" font-size="13" fill="#24224b">Codex 1.11 亿</text>
+    <text x="150" y="132" font-size="13" fill="#24224b">Codex 1.21 亿</text>
   </g>
   <g transform="translate(332,0)">
     <text y="72" fill="#575888" font-size="14">今日已统计</text>
@@ -130,9 +130,9 @@
       <rect x="562" y="214.51" width="10" height="11.49" fill="url(#qoder)"/>
       <rect x="562" y="211.95" width="10" height="2.57" fill="url(#codex)"/>
     </g>
-    <g class="day"><title>2026-12-26 · Qoder 15,964,689 · Codex 8,086,693</title>
+    <g class="day"><title>2026-12-26 · Qoder 15,964,689 · Codex 17,765,995</title>
       <rect x="579" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
-      <rect x="579" y="224.00" width="10" height="1.00" fill="url(#codex)"/>
+      <rect x="579" y="223.97" width="10" height="1.03" fill="url(#codex)"/>
     </g>
     <g class="day"><title>2026-12-27 · Qoder 11,971,650 · Codex 待同步</title>
       <rect x="596" y="225.00" width="10" height="1.00" fill="url(#qoder)"/>
@@ -150,7 +150,7 @@
     <circle r="68" fill="none" stroke="#b9acef" stroke-width="15" opacity=".5"/>
     <circle r="68" fill="none" stroke="url(#qoder)" stroke-width="15" opacity="1"/>
     <circle r="68" fill="none" stroke="url(#codex)" stroke-width="15" pathLength="100"
-            stroke-dasharray="7.5218 100" transform="rotate(-90)"/>
+            stroke-dasharray="8.1229 100" transform="rotate(-90)"/>
     <circle r="53" fill="none" stroke="#b9acef" opacity=".65"/>
     <g class="motion">
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>
@@ -159,7 +159,7 @@
       <circle cx="68" r="4" fill="#24224b"/>
     </g>
     <text y="-13" font-size="13" fill="#575888">Codex 累计占比</text>
-    <text y="21" font-size="29" font-weight="bold" fill="#24224b">7.52%</text>
-    <text y="95" font-size="14" fill="#575888">Qoder 92.48%</text>
+    <text y="21" font-size="29" font-weight="bold" fill="#24224b">8.12%</text>
+    <text y="95" font-size="14" fill="#575888">Qoder 91.88%</text>
   </g>
 </g><rect x=".75" y=".75" width="918.5" height="258.5" rx="19" fill="none" stroke="#b9acef" stroke-width="1.5"/></svg>
